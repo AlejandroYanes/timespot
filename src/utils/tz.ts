@@ -95,7 +95,8 @@ const timezoneMap: Record<string, string> = {
 export const CITIES = Object.keys(timezoneMap)
   .map(city => (
     city.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-  ));
+  ))
+  .sort();
 
 /**
  * Get the IANA timezone identifier for a city
