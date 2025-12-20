@@ -1,9 +1,9 @@
 'use client';
 
+import { MoonIcon, SunIcon } from "lucide-react";
+import CitySelector from "@/components/city-selector";
 import { SimpleLocationDisplay } from "@/components/location";
 import Watch, { useTimeWithTZ } from "@/components/watch";
-import { cn } from "@/utils/ui";
-import { CirclePlusIcon, MoonIcon, SunIcon } from "lucide-react";
 
 export default function Home() {
   return (
@@ -23,10 +23,7 @@ export default function Home() {
 
           <span className="text-sm text-stone-400 font-semibold max-w-72 hidden xl:block">Life moves fast. Stay on time and enjoy every moment!</span>
 
-          <button className="font-semibold flex flex-row items-center hover:underline hover:cursor-pointer">
-            <CirclePlusIcon className="mr-2 size-4" />
-            Add Another City
-          </button>
+          <CitySelector />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-1 py-8">
           <MiniWorldClock city="Los Angeles" tz={-8} />
