@@ -11,18 +11,15 @@ import { getUTCOffsetInHours } from "@/utils/tz";
 export default function Home() {
   const { cities } = useCities();
   return (
-    <main className="flex w-screen h-screen flex-col">
-      <section data-el="local-clock" className="h-2/3 xl:h-1/2 flex flex-col p-8">
-
-        <div className="fle-1 flex flex-col my-auto">
-          <Watch className="auto-resize-span leading-[0.8] font-bold text-center" />
-        </div>
+    <main className="flex flex-col w-screen">
+      <section data-el="local-clock" className="h-[50vh] xl:h-[60vh] flex flex-col justify-center p-8">
+        <Watch className="auto-resize-span leading-[0.8] font-bold text-center" />
       </section>
 
       <div className="h-1 min-h-1 max-h-1 w-full bg-white" />
 
       <section data-el="world-clocks" className="flex flex-col pt-8 p-8">
-        <div className="flex flex-col justify-start items-stretch md:flex-row md:justify-between md:items-end gap-10">
+        <div className="flex flex-col justify-start items-start gap-4 md:flex-row md:justify-between md:items-end md:gap-10">
           <SimpleLocationDisplay />
 
           <span className="text-sm text-stone-400 font-semibold max-w-72 hidden xl:block">Life moves fast. Stay on time and enjoy every moment!</span>
