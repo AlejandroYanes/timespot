@@ -7,7 +7,7 @@ const inputVariants = cva(
   {
     variants: {
       variant: {
-        default: 'rounded-md border border-neutral-300 hover:border-neutral-900 dark:border-slate-500 ring-offset-background focus-visible:hover:border-neutral-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        default: 'rounded-md border border-stone-300 hover:border-stone-900 dark:border-slate-500 ring-offset-background focus-visible:hover:border-neutral-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         undecorated: '',
       },
     },

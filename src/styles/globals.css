@@ -8,8 +8,7 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
+    --color-primary: hsl(24.6 95% 53.1%);
     --color-border: hsl(20 5.9% 90%);
 }
 

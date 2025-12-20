@@ -4,8 +4,12 @@ import { MoonIcon, SunIcon } from "lucide-react";
 import CitySelector from "@/components/city-selector";
 import { SimpleLocationDisplay } from "@/components/location";
 import Watch, { useTimeWithTZ } from "@/components/watch";
+import useCities from "@/hooks/use-cities";
+import { capitalize } from "@/utils/strings";
+import { getUTCOffsetInHours } from "@/utils/tz";
 
 export default function Home() {
+  const { cities } = useCities();
   return (
     <main className="flex w-screen h-screen flex-col">
       <section data-el="local-clock" className="h-2/3 xl:h-1/2 flex flex-col p-8">
@@ -26,10 +30,13 @@ export default function Home() {
           <CitySelector />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-1 py-8">
-          <MiniWorldClock city="Los Angeles" tz={-8} />
+          {/*<MiniWorldClock city="Los Angeles" tz={-8} />
           <MiniWorldClock city="New York" tz={-5} />
           <MiniWorldClock city="London" tz={0} />
-          <MiniWorldClock city="Paris" tz={1} />
+          <MiniWorldClock city="Paris" tz={1} />*/}
+          {cities.map(city => (
+            <MiniWorldClock key={city} city={capitalize(city)} tz={getUTCOffsetInHours(city)} />
+          ))}
         </div>
       </section>
     </main>

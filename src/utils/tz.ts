@@ -1,4 +1,5 @@
 import { toZonedTime, fromZonedTime, format } from 'date-fns-tz';
+import { capitalize } from './strings';
 
 // Comprehensive city-to-timezone mapping
 const timezoneMap: Record<string, string> = {
@@ -92,11 +93,7 @@ const timezoneMap: Record<string, string> = {
   'algiers': 'Africa/Algiers'
 };
 
-export const CITIES = Object.keys(timezoneMap)
-  .map(city => (
-    city.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-  ))
-  .sort();
+export const CITIES = Object.keys(timezoneMap).sort();
 
 /**
  * Get the IANA timezone identifier for a city
