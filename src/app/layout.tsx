@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jb_font.className} antialiased`}>
+      <body className={`${jb_font.className} antialiased selection:bg-stone-700 selection:text-white`}>
         {children}
         <ScreenSize />
       </body>
