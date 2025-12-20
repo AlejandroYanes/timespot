@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 :root {
-    --background: oklch(97% 0.001 106.424);
-    --foreground: #171717;
+    --background: oklch(98.5% 0.001 106.423);
+    --foreground: oklch(14.7% 0.004 49.25)
 }
 
 @theme inline {
@@ -15,7 +15,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: oklch(20.8% 0.042 265.755);
+        --background: oklch(21.6% 0.006 56.043);
         --foreground: #ededed;
     }
 }

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useLocation } from '../hooks/use-location';
+import { cn } from '@/utils/ui';
 
 export interface LocationDisplayProps {
   /**
@@ -178,8 +179,9 @@ export function SimpleLocationDisplay({ className }: { className?: string }) {
   if (error || !data) return <span className={className}>Location unavailable</span>;
 
   return (
-    <span className={className}>
-      {data.city}, {data.country}
-    </span>
+    <div className={cn('flex flex-col', className)}>
+      <span className="font-bold text-4xl">{data.city}</span>
+      <span className="font-semibold text-2xl  text-stone-500">{data.country}</span>
+    </div>
   );
 }
