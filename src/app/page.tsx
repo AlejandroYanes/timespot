@@ -48,7 +48,7 @@ function MiniWorldClock(props: MiniWorldClockProps) {
         <span className="font-semibold">{props.city}</span>
         <span className=" text-sm text-stone-500">UTC{props.tz}</span>
       </div>
-      <Watch format="HH:mm" className="text-4xl" />
+      <Watch format="HH:mm" className="text-4xl font-semibold" />
     </div>
   );
 }

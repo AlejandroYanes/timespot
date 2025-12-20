@@ -181,7 +181,7 @@ export function SimpleLocationDisplay({ className }: { className?: string }) {
   return (
     <div className={cn('flex flex-col', className)}>
       <span className="font-bold text-4xl">{data.city}</span>
-      <span className="font-semibold text-2xl  text-stone-500">{data.country}</span>
+      <span className="font-semibold text-2xl  text-stone-400">{data.country}</span>
     </div>
   );
 }
