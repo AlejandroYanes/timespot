@@ -30,10 +30,6 @@ export default function Home() {
           <CitySelector />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-1 py-8">
-          {/*<MiniWorldClock city="Los Angeles" tz={-8} />
-          <MiniWorldClock city="New York" tz={-5} />
-          <MiniWorldClock city="London" tz={0} />
-          <MiniWorldClock city="Paris" tz={1} />*/}
           {cities.map(city => (
             <MiniWorldClock key={city} city={capitalize(city)} tz={getUTCOffsetInHours(city)} />
           ))}
@@ -57,7 +53,7 @@ function MiniWorldClock(props: MiniWorldClockProps) {
     <div data-daytime={isDayTime} className="flex flex-col rounded-xl border-3 border-white p-3 gap-10 group data-[daytime=false]:bg-stone-900 data-[daytime=false]:text-white">
       <div className="flex items-center justify-between">
         <span className="font-semibold">{city}</span>
-        <span className=" text-sm text-stone-500 group-data-[daytime=false]:text-white">UTC{tz >= 0 ? '+' : ''}{tz}</span>
+        <span className=" text-sm text-stone-500 group-data-[daytime=false]:text-white">UTC{tz >= 0 ? ' +' : ' '}{tz}</span>
       </div>
       <div className="flex items-end justify-between">
         <Watch tz={tz} format="HH:mm" className="text-4xl font-semibold" />
