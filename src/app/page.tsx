@@ -7,13 +7,28 @@ import Watch, { useTimeWithTZ } from "@/components/watch";
 import useCities from "@/hooks/use-cities";
 import { capitalize } from "@/utils/strings";
 import { getUTCOffsetInHours } from "@/utils/tz";
+import Image from "next/image";
+import { Tabs, TabsList, TabsTrigger } from "@/ui/tabs";
 
 export default function Home() {
   const { cities } = useCities();
   return (
     <main className="flex flex-col w-screen">
-      <section data-el="local-clock" className="h-[50vh] xl:h-[60vh] flex flex-col justify-center p-8">
-        <Watch className="auto-resize-span leading-[0.8] font-bold text-center" />
+      <header className="px-8 pt-8 flex items-center gap-2">
+        <Image src="/clock.svg" alt="Timespot Logo" width={32} height={32} />
+        <h1 className="text-2xl font-bold">TimeSpot</h1>
+      </header>
+      <section data-el="local-clock" className="h-[50vh] flex flex-col justify-center p-8">
+        <Watch className="auto-resize-span leading-[0.8] font-bold text-center my-auto" />
+
+        <div className="flex justify-end">
+          <Tabs defaultValue="12">
+            <TabsList>
+              <TabsTrigger value="12">12h</TabsTrigger>
+              <TabsTrigger value="24">24h</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
       </section>
 
       <div className="h-1 min-h-1 max-h-1 w-full bg-white" />
