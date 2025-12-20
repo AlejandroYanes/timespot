@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { atom, useAtom } from "jotai";
 
 const citiesAtom = atom<string[]>([]);
@@ -11,7 +11,7 @@ export default function useCities() {
 
     const updatedCities = [...cities, city];
     setCities(updatedCities);
-    localStorage.setItem('cities', JSON.stringify(updatedCities));
+    localStorage.setItem('ts_cities', JSON.stringify(updatedCities));
   };
 
   const removeCity = (cityToRemove: string) => {
@@ -19,10 +19,14 @@ export default function useCities() {
 
     const updatedCities = cities.filter(city => city !== cityToRemove);
     setCities(updatedCities);
-    localStorage.setItem('cities', JSON.stringify(updatedCities));
+    localStorage.setItem('ts_cities', JSON.stringify(updatedCities));
   };
 
-  // Load cities from localStorage on mount
+  const removeAll = () => {
+    setCities([]);
+    localStorage.removeItem('ts_cities');
+  }
+
   useEffect(() => {
     if (window) { // to fix the hydration bug caused by the date changing
       const storedCities = localStorage.getItem('cities');
@@ -36,6 +40,7 @@ export default function useCities() {
   return {
     cities,
     addCity,
-    removeCity
+    removeCity,
+    removeAll,
   };
 }
