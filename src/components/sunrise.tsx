@@ -18,11 +18,11 @@ export default function CurrentSunrise({ className }: { className?: string }) {
 
   return (
     <div className={cn('flex flex-col', className)}>
-      <div className="flex items-center gap-1 text-sm">
+      <div className="flex items-center gap-1 text-xs md:text-sm">
         <span>Sun:</span>
         <span>{format(sunrise, timeFormat)} - {format(sunset, timeFormat)} ({sunlightDuration})</span>
       </div>
-      <span className="font-semibold text-sm  text-stone-400">{format(now, 'cccc, dd MMM yyyy')}</span>
+      <span className="font-semibold text-xs md:text-sm  text-stone-400">{format(now, 'cccc, dd MMM yyyy')}</span>
     </div>
   );
 }

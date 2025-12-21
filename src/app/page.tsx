@@ -27,7 +27,7 @@ export default function Home() {
         <Watch data-style={hourStyle} className="auto-resize-span text-[18vw] data-[style=12h]:text-[13vw] md:data-[style=12h]:text-[15vw] leading-[0.8] font-bold text-center my-auto" />
 
         <div className="flex justify-between">
-          <span className="text-xs text-stone-400 font-semibold">Current</span>
+          <span className="text-xs text-stone-400 font-semibold hidden md:inline">Current</span>
           <CurrentSunrise />
           <HourStyleSelector />
         </div>
