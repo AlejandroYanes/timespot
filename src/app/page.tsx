@@ -4,12 +4,13 @@ import Image from "next/image";
 import { MoonIcon, SunIcon } from "lucide-react";
 import useCities from "@/hooks/use-cities";
 import { capitalize } from "@/utils/strings";
-import { getUTCOffsetInHours } from "@/utils/tz";
+import { getCoordinates, getCurrentTimeInCity, getUTCOffsetInHours, utcToCityTime } from "@/utils/tz";
 import CitySelector from "@/components/city-selector";
 import { SimpleLocationDisplay } from "@/components/location";
 import Watch, { useTimeWithTZ } from "@/components/watch";
 import HourStyleSelector from "@/components/hour-style-selector";
 import useHourStyle from "@/hooks/use-hour-style";
+import { useSunriseSunset } from "@/hooks/use-sunrise-sunset";
 
 export default function Home() {
   const { cities } = useCities();
@@ -57,8 +58,18 @@ interface MiniWorldClockProps {
 function MiniWorldClock(props: MiniWorldClockProps) {
   const { tz, city } = props;
 
-  const currentTime = useTimeWithTZ(tz);
-  const isDayTime = currentTime ? currentTime?.getHours() >= 6 && currentTime?.getHours() < 18 : null;
+  const currentTime = useTimeWithTZ(tz, 'minutes');
+  const { data } = useSunriseSunset(getCoordinates(city));
+
+  const __isDayTime = () => {
+    if (!data) return currentTime ? currentTime?.getHours() >= 6 && currentTime?.getHours() < 18 : null;
+
+    const sunrise = utcToCityTime(data.sunrise, city).localTime;
+    const sunset = utcToCityTime(data.sunset, city).localTime;
+    const now = getCurrentTimeInCity(city).time;
+    return now >= sunrise && now <= sunset;
+  };
+  const isDayTime = __isDayTime();
 
   const { hourStyle } = useHourStyle();
   const format = hourStyle === '12h' ? 'hh:mma' : 'HH:mm';
