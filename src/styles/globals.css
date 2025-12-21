@@ -12,12 +12,12 @@
     --color-border: hsl(20 5.9% 90%);
 }
 
-@media (prefers-color-scheme: dark) {
+/*@media (prefers-color-scheme: dark) {
     :root {
         --background: oklch(21.6% 0.006 56.043);
         --foreground: #ededed;
     }
-}
+}*/
 
 body {
     background: var(--background);
@@ -25,7 +25,7 @@ body {
 }
 
 .auto-resize-span {
-    font-size: 18vw;
+    text: red;
     white-space: nowrap;
     overflow: hidden;
     container-type: inline-size;

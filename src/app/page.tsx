@@ -1,33 +1,31 @@
 'use client';
 
+import Image from "next/image";
 import { MoonIcon, SunIcon } from "lucide-react";
-import CitySelector from "@/components/city-selector";
-import { SimpleLocationDisplay } from "@/components/location";
-import Watch, { useTimeWithTZ } from "@/components/watch";
 import useCities from "@/hooks/use-cities";
 import { capitalize } from "@/utils/strings";
 import { getUTCOffsetInHours } from "@/utils/tz";
-import Image from "next/image";
-import { Tabs, TabsList, TabsTrigger } from "@/ui/tabs";
+import CitySelector from "@/components/city-selector";
+import { SimpleLocationDisplay } from "@/components/location";
+import Watch, { useTimeWithTZ } from "@/components/watch";
+import HourStyleSelector from "@/components/hour-style-selector";
+import useHourStyle from "@/hooks/use-hour-style";
 
 export default function Home() {
   const { cities } = useCities();
+  const { hourStyle } = useHourStyle();
+
   return (
     <main className="flex flex-col w-screen">
       <header className="px-8 pt-8 flex items-center gap-2">
         <Image src="/clock.svg" alt="Timespot Logo" width={32} height={32} />
         <h1 className="text-2xl font-bold">TimeSpot</h1>
       </header>
-      <section data-el="local-clock" className="h-[50vh] flex flex-col justify-center p-8">
-        <Watch className="auto-resize-span leading-[0.8] font-bold text-center my-auto" />
+      <section data-el="local-clock" className="h-[25vh] md:h-[50vh] flex flex-col justify-center p-8">
+        <Watch data-style={hourStyle} className="auto-resize-span text-[18vw] data-[style=12h]:text-[13vw] md:data-[style=12h]:text-[15vw] leading-[0.8] font-bold text-center my-auto" />
 
         <div className="flex justify-end">
-          <Tabs defaultValue="12">
-            <TabsList>
-              <TabsTrigger value="12">12h</TabsTrigger>
-              <TabsTrigger value="24">24h</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <HourStyleSelector />
         </div>
       </section>
 
@@ -58,8 +56,12 @@ interface MiniWorldClockProps {
 
 function MiniWorldClock(props: MiniWorldClockProps) {
   const { tz, city } = props;
+
   const currentTime = useTimeWithTZ(tz);
   const isDayTime = currentTime ? currentTime?.getHours() >= 6 && currentTime?.getHours() < 18 : null;
+
+  const { hourStyle } = useHourStyle();
+  const format = hourStyle === '12h' ? 'hh:mma' : 'HH:mm';
 
   return (
     <div data-daytime={isDayTime} className="flex flex-col rounded-xl border-3 border-white p-3 gap-10 group data-[daytime=false]:bg-stone-900 data-[daytime=false]:text-white">
@@ -68,7 +70,8 @@ function MiniWorldClock(props: MiniWorldClockProps) {
         <span className=" text-sm text-stone-500 group-data-[daytime=false]:text-white">UTC{tz >= 0 ? ' +' : ' '}{tz}</span>
       </div>
       <div className="flex items-end justify-between">
-        <Watch tz={tz} format="HH:mm" className="text-4xl font-semibold" />
+        <Watch tz={tz} format={format} className="text-4xl font-semibold" />
+
         {isDayTime !== null ? (
           isDayTime
             ? (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import { Provider } from 'jotai'
 import { ScreenSize } from "@/components/screen-size";
 import "@/styles/globals.css";
 
@@ -19,8 +20,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${jb_font.className} antialiased selection:bg-stone-700 selection:text-white`}>
-        {children}
-        <ScreenSize />
+        <Provider>
+          {children}
+          {process.env.NODE_ENV === 'development' && <ScreenSize />}
+        </Provider>
       </body>
     </html>
   );

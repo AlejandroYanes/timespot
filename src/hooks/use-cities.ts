@@ -3,6 +3,8 @@ import { atom, useAtom } from "jotai";
 
 const citiesAtom = atom<string[]>([]);
 
+const lsKey = 'ts_cities';
+
 export default function useCities() {
   const [cities, setCities] = useAtom(citiesAtom);
 
@@ -11,7 +13,7 @@ export default function useCities() {
 
     const updatedCities = [...cities, city];
     setCities(updatedCities);
-    localStorage.setItem('ts_cities', JSON.stringify(updatedCities));
+    localStorage.setItem(lsKey, JSON.stringify(updatedCities));
   };
 
   const removeCity = (cityToRemove: string) => {
@@ -19,17 +21,17 @@ export default function useCities() {
 
     const updatedCities = cities.filter(city => city !== cityToRemove);
     setCities(updatedCities);
-    localStorage.setItem('ts_cities', JSON.stringify(updatedCities));
+    localStorage.setItem(lsKey, JSON.stringify(updatedCities));
   };
 
   const removeAll = () => {
     setCities([]);
-    localStorage.removeItem('ts_cities');
+    localStorage.removeItem(lsKey);
   }
 
   useEffect(() => {
     if (window) { // to fix the hydration bug caused by the date changing
-      const storedCities = localStorage.getItem('cities');
+      const storedCities = localStorage.getItem(lsKey);
       if (storedCities) {
         setCities(JSON.parse(storedCities));
       }

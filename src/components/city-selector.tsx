@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CirclePlusIcon, SunIcon, MoonIcon, MapPinCheckInsideIcon, Trash2Icon } from "lucide-react";
 import { CITIES, getCurrentTimeInCity } from "@/utils/tz";
 import { capitalize } from "@/utils/strings";
@@ -11,11 +11,18 @@ export default function CitySelector() {
   const [search, setSearch] = useState('');
   const { cities: selectedCities, addCity, removeCity, removeAll } = useCities();
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const handleToggleCity = (city: string) => {
     if (selectedCities.includes(city)) {
       removeCity(city);
     } else {
       addCity(city);
+    }
+
+    if (inputRef.current && search) {
+      inputRef.current.value = '';
+      setSearch('');
     }
   };
 
@@ -44,7 +51,8 @@ export default function CitySelector() {
             <DialogTitle>Select City</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col pt-8 gap-4">
-            <Input placeholder="Search city..." type="search" autoFocus onChange={(e) => setSearch(e.target.value)} />
+            <Input placeholder="Search city..." type="search" autoFocus ref={inputRef} onChange={(e) => setSearch(e.target.value)} />
+
             <ul className="flex flex-col gap-4">
               {filteredList.map((city) => {
                 const currentTime = getCurrentTimeInCity(city);

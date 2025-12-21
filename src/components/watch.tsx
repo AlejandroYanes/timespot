@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from "react";
 import { format as formatTime } from 'date-fns';
+import useHourStyle from "@/hooks/use-hour-style";
 
 interface WatchProps extends React.HTMLAttributes<HTMLSpanElement> {
   tz?: number;
@@ -10,10 +11,12 @@ interface WatchProps extends React.HTMLAttributes<HTMLSpanElement> {
 export default function Watch(props: WatchProps) {
   const { format, tz = 0, ...rest } = props;
   const currentTime = useTimeWithTZ(tz);
+  const { hourStyle } = useHourStyle();
+  const defaultFormat = hourStyle === '12h' ? 'hh:mm:ssa' : 'HH:mm:ss';
 
   return (
     <span {...rest}>
-      {currentTime ? formatTime(currentTime, format ?? 'HH:mm:ss') : '-'}
+      {currentTime ? formatTime(currentTime, format ?? defaultFormat) : '-'}
     </span>
   )
 }
