@@ -17,7 +17,7 @@ export default function CurrentSunrise({ className }: { className?: string }) {
   const sunlightDuration = formatSeconds(Number(data.day_length));
 
   return (
-    <div className={cn('flex flex-col', className)}>
+    <div className={cn('flex flex-col items-center md:items-start w-full md:w-auto', className)}>
       <div className="flex items-center gap-1 text-xs md:text-sm">
         <span>Sun:</span>
         <span>{format(sunrise, timeFormat)} - {format(sunset, timeFormat)} ({sunlightDuration})</span>

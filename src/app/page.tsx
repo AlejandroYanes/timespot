@@ -19,23 +19,27 @@ export default function Home() {
 
   return (
     <main className="flex flex-col w-screen">
-      <header className="px-8 pt-8 flex items-center gap-2">
-        <Image src="/clock.svg" alt="Timespot Logo" width={32} height={32} />
-        <h1 className="text-2xl font-bold">TimeSpot</h1>
+      <header className="px-4 md:px-8 pt-8 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Image src="/clock.svg" alt="Timespot Logo" width={32} height={32} />
+          <h1 className="text-2xl font-bold">TimeSpot</h1>
+        </div>
+        <HourStyleSelector className="md:hidden inline-flex" />
       </header>
-      <section data-el="local-clock" className="h-[25vh] md:h-[50vh] flex flex-col justify-center p-8">
-        <Watch data-style={hourStyle} className="auto-resize-span text-[18vw] data-[style=12h]:text-[13vw] md:data-[style=12h]:text-[15vw] leading-[0.8] font-bold text-center my-auto" />
+
+      <section data-el="local-clock" className="h-[25vh] md:h-[50vh] flex flex-col justify-center px-4 md:px-8 py-8">
+        <Watch data-style={hourStyle} className="auto-resize-span text-[15vw] data-[style=12h]:text-[13vw] md:data-[style=12h]:text-[15vw] leading-[0.8] font-bold text-center my-auto" />
 
         <div className="flex justify-between">
           <span className="text-xs text-stone-400 font-semibold hidden md:inline">Current</span>
           <CurrentSunrise />
-          <HourStyleSelector />
+          <HourStyleSelector className="hidden md:inline-flex" />
         </div>
       </section>
 
       <div className="h-1 min-h-1 max-h-1 w-full bg-white" />
 
-      <section data-el="world-clocks" className="flex flex-col pt-8 p-8">
+      <section data-el="world-clocks" className="flex flex-col pt-8 pb-8 px-4 md:px-8">
         <div className="flex flex-col justify-start items-start gap-4 md:flex-row md:justify-between md:items-end md:gap-10">
           <CurrentLocation />
 
