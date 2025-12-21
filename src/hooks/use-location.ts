@@ -1,112 +1,45 @@
-import { useState, useEffect, useCallback } from 'react';
-import { getCurrentLocation, LocationData, LocationError, isGeolocationSupported, requestLocationPermission } from '../utils/location';
+import { useEffect } from 'react';
+import { getCurrentLocation, LocationData, isGeolocationSupported, requestLocationPermission } from '@/utils/location';
+import { tryCatch } from '@/utils/promises';
+import { atom, useAtom } from 'jotai';
 
-interface UseLocationState {
+interface LocationState {
   data: LocationData | null;
   loading: boolean;
-  error: LocationError | null;
-  permissionState: PermissionState | null;
 }
 
-interface UseLocationReturn extends UseLocationState {
-  refetch: () => Promise<void>;
-  reset: () => void;
-  isSupported: boolean;
-}
+const locationAtom = atom<LocationState>({ data: null, loading: true });
 
-/**
- * Custom React hook for getting user's current location
- * @param autoFetch - Whether to automatically fetch location on mount (default: true)
- * @param timeout - Timeout in milliseconds for geolocation request (default: 10000)
- * @returns Object containing location data, loading state, error, and utility functions
- */
-export function useLocation(autoFetch: boolean = true, timeout: number = 10000): UseLocationReturn {
-  const [state, setState] = useState<UseLocationState>({
-    data: null,
-    loading: false,
-    error: null,
-    permissionState: null
-  });
+export function useCurrentLocation() {
+  const [state, setState] = useAtom(locationAtom);
 
-  const isSupported = isGeolocationSupported();
-
-  const reset = useCallback(() => {
-    setState({
-      data: null,
-      loading: false,
-      error: null,
-      permissionState: null
-    });
-  }, []);
-
-  const refetch = useCallback(async () => {
+  const fetch = async () => {
+    const isSupported = isGeolocationSupported();
     if (!isSupported) {
-      setState(prev => ({
-        ...prev,
-        error: {
-          code: 0,
-          message: 'Geolocation is not supported by this browser'
-        },
-        loading: false
-      }));
+      setState(prev => ({ ...prev, loading: false }));
       return;
     }
 
-    setState(prev => ({
-      ...prev,
-      loading: true,
-      error: null
-    }));
-
-    try {
-      // Check permission first
-      const permission = await requestLocationPermission();
-      setState(prev => ({ ...prev, permissionState: permission }));
-
-      if (permission === 'denied') {
-        throw {
-          code: 1,
-          message: 'Location access denied by user'
-        } as LocationError;
-      }
-
-      const locationData = await getCurrentLocation(timeout);
-
-      setState(prev => ({
-        ...prev,
-        data: locationData,
-        loading: false,
-        error: null
-      }));
-    } catch (error) {
-      const locationError = error as LocationError;
-      setState(prev => ({
-        ...prev,
-        data: null,
-        loading: false,
-        error: locationError
-      }));
+    // Check permission first
+    const permission = await requestLocationPermission();
+    if (permission === 'denied') {
+      setState(prev => ({ ...prev, loading: false }));
+      return;
     }
-  }, [isSupported, timeout]);
+
+    const { data: locationData, error: locationError } = await tryCatch(getCurrentLocation());
+    if (locationError) {
+      setState({ data: null, loading: false });
+      return;
+    }
+
+    setState({ data: locationData, loading: false });
+  };
 
   useEffect(() => {
-    if (autoFetch && isSupported) {
-      refetch();
-    }
-  }, [autoFetch, isSupported, refetch]);
+    fetch();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  return {
-    ...state,
-    refetch,
-    reset,
-    isSupported
-  };
-}
-
-/**
- * Hook that provides just the location data without automatic fetching
- * Useful when you want manual control over when to request location
- */
-export function useLocationData() {
-  return useLocation(false);
+  return state;
 }

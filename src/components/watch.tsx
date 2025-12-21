@@ -21,7 +21,6 @@ export default function Watch(props: WatchProps) {
   )
 }
 
-// TODO: implement an interval to reduce the setState calls when the seconds are not required
 export function useTimeWithTZ(tz: number, interval: 'seconds' | 'minutes' = 'seconds') {
   const [currentTime, setCurrentTime] = useState<Date | null>(null)
 

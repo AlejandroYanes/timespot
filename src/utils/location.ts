@@ -107,6 +107,56 @@ export async function getCurrentLocation(timeout: number = 10000): Promise<Locat
   });
 }
 
+class GeoNotSupportedError extends Error {
+  constructor() {
+    super('Geolocation is not supported by this browser');
+  }
+}
+
+export async function getCoordinatesFromBrowser(timeout: number) {
+  if (!navigator.geolocation) {
+    throw new GeoNotSupportedError();
+  }
+
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        resolve({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude
+        });
+      },
+      (error) => {
+        let message = 'An unknown error occurred while retrieving location';
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            message = 'Location access denied by user';
+            break;
+          case error.POSITION_UNAVAILABLE:
+            message = 'Location information is unavailable';
+            break;
+          case error.TIMEOUT:
+            message = 'Location request timed out';
+            break;
+          default:
+            message = 'An unknown error occurred while retrieving location';
+            break;
+        }
+
+        reject({
+          code: error.code,
+          message
+        } as LocationError);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: timeout,
+        maximumAge: 300000 // Cache position for 5 minutes
+      }
+    );
+  });
+}
+
 /**
  * Checks if geolocation is supported and available
  * @returns boolean indicating geolocation support

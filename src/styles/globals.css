@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
     --background: oklch(98.5% 0.001 106.423);
     --foreground: oklch(14.7% 0.004 49.25)

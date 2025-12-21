@@ -6,11 +6,12 @@ import useCities from "@/hooks/use-cities";
 import { capitalize } from "@/utils/strings";
 import { getCoordinates, getCurrentTimeInCity, getUTCOffsetInHours, utcToCityTime } from "@/utils/tz";
 import CitySelector from "@/components/city-selector";
-import { SimpleLocationDisplay } from "@/components/location";
+import { CurrentLocation } from "@/components/location";
 import Watch, { useTimeWithTZ } from "@/components/watch";
 import HourStyleSelector from "@/components/hour-style-selector";
 import useHourStyle from "@/hooks/use-hour-style";
 import { useSunriseSunset } from "@/hooks/use-sunrise-sunset";
+import CurrentSunrise from "@/components/sunrise";
 
 export default function Home() {
   const { cities } = useCities();
@@ -25,7 +26,9 @@ export default function Home() {
       <section data-el="local-clock" className="h-[25vh] md:h-[50vh] flex flex-col justify-center p-8">
         <Watch data-style={hourStyle} className="auto-resize-span text-[18vw] data-[style=12h]:text-[13vw] md:data-[style=12h]:text-[15vw] leading-[0.8] font-bold text-center my-auto" />
 
-        <div className="flex justify-end">
+        <div className="flex justify-between">
+          <span className="text-xs text-stone-400 font-semibold">Current</span>
+          <CurrentSunrise />
           <HourStyleSelector />
         </div>
       </section>
@@ -34,7 +37,7 @@ export default function Home() {
 
       <section data-el="world-clocks" className="flex flex-col pt-8 p-8">
         <div className="flex flex-col justify-start items-start gap-4 md:flex-row md:justify-between md:items-end md:gap-10">
-          <SimpleLocationDisplay />
+          <CurrentLocation />
 
           <span className="text-sm text-stone-400 font-semibold max-w-72 hidden xl:block">Life moves fast. Stay on time and enjoy every moment!</span>
 

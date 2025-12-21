@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useCurrentLocation } from './use-location';
 
 export interface SunriseSunsetData {
   sunrise: string;
@@ -40,7 +41,7 @@ interface UseSunriseSunsetParams {
  * @param autoFetch - Whether to automatically fetch data on mount or when params change (default: true)
  * @returns Object containing sunrise/sunset data, loading state, error, and utility functions
  */
-export function useSunriseSunset(params: UseSunriseSunsetParams) {
+export function useSunriseSunset(params: UseSunriseSunsetParams, enabled = true) {
   const { lat, lng } = params;
   const [state, setState] = useState<UseSunriseSunsetState>({
     data: null,
@@ -85,9 +86,17 @@ export function useSunriseSunset(params: UseSunriseSunsetParams) {
   };
 
   useEffect(() => {
-    fetchData();
+    if (enabled) {
+      fetchData();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [enabled]);
 
   return state;
+}
+
+export function useLocalSunriseSunset() {
+  const { data: locationData } = useCurrentLocation();
+  const coordinates = locationData ? { lat: locationData.latitude ?? 0, lng: locationData.longitude ?? 0 } : { lat: -1, lng: -1 };
+  return useSunriseSunset(coordinates, locationData !== null);
 }

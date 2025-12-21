@@ -1,14 +1,14 @@
 'use client';
 
 import React from 'react';
-import { useLocation } from '../hooks/use-location';
+import { useCurrentLocation } from '../hooks/use-location';
 import { cn } from '@/utils/ui';
 
-export function SimpleLocationDisplay({ className }: { className?: string }) {
-  const { data, loading, error } = useLocation();
+export function CurrentLocation({ className }: { className?: string }) {
+  const { data, loading } = useCurrentLocation();
 
   if (loading) return <span className={cn('h-18 content-end', className)}>Loading location...</span>;
-  if (error || !data) return <span className={cn('h-18 content-end', className)}>Location unavailable</span>;
+  if (!data) return <span className={cn('h-18 content-end', className)}>Location unavailable</span>;
 
   return (
     <div className={cn('flex flex-col', className)}>
