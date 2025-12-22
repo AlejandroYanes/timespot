@@ -41,7 +41,7 @@ export default function CitySelector() {
     <>
       <Dialog onOpenChange={handleClose}>
         <DialogTrigger asChild>
-          <Button variant="link" className="p-0">
+          <Button variant="link" className="p-0 h-auto">
             <CirclePlusIcon className="mr-2 size-4" />
             Add Another City
           </Button>

@@ -4,30 +4,37 @@ import React from 'react';
 import { useCurrentLocation } from '../hooks/use-location';
 import { cn } from '@/utils/ui';
 import { Button } from '@/ui/button';
-import { CircleQuestionMarkIcon } from 'lucide-react';
+import { MapPinPenIcon } from 'lucide-react';
 
 export function CurrentLocation({ className }: { className?: string }) {
   const { data, loading, error, permission, refetch } = useCurrentLocation();
 
-  if (loading) return <span className={cn('h-18 content-end', className)}>Loading location...</span>;
+  if (loading) return <span className={cn('h-18 content-end text-sm', className)}>Loading location...</span>;
 
   if (!data) {
     if (permission === 'prompt') {
       return (
-        <div className="flex flex-col gap-1 p-3 border border-stone-600 rounded-md md:max-w-1/3">
-          <span className="font-semibold">Location</span>
-          <div className="flex gap-4">
-            <span className="text-sm text-stone-600">This website needs to access location data to provide the best experience</span>
-            <Button variant="black" onClick={refetch}>Grant</Button>
+        <>
+          <div className="md:hidden flex flex-col gap-1 p-3 border border-stone-600 rounded-md md:max-w-1/3">
+            <span className="font-semibold">Location</span>
+            <div className="flex gap-4">
+              <span className="text-sm text-stone-600">This website needs to access location data to provide the best experience</span>
+              <Button variant="black" onClick={refetch}>Grant</Button>
+            </div>
           </div>
-        </div>
+          <div className="h-18 flex flex-col justify-end">
+            <Button variant="link" className="hidden md:flex p-0 h-auto" onClick={refetch}>
+              <MapPinPenIcon className="size-4 mr-2" />
+              Grant location permission
+            </Button>
+          </div>
+        </>
       );
     }
 
     return (
-      <span className={cn('h-18 content-end', className)} title={error ?? 'Current location'}>
-        Location unavailable
-        <CircleQuestionMarkIcon className="size-4 ml-2 text-stone-600" />
+      <span className={cn('h-18 content-end max-w-1/3 text-sm', className)}>
+        {error}
       </span>
     );
   }

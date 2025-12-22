@@ -26,19 +26,19 @@ export function useCurrentLocation() {
     // Check permission first
     const permission = await requestLocationPermission();
     if (permission !== 'granted') {
-      setState({ ...state, loading: false, permission });
+      setState(prev => ({ ...prev, loading: false, permission }));
       return;
     }
 
-    setState({ ...state, permission });
+    setState(prev => ({ ...prev, permission }));
 
     const { data: locationData, error: locationError } = await tryCatch(getCurrentLocation());
     if (locationError) {
-      setState({ ...state, data: null, loading: false, error: locationError.message });
+      setState(prev => ({ ...prev, data: null, loading: false, error: locationError.message }));
       return;
     }
 
-    setState({ ...state, data: locationData, loading: false });
+    setState(prev => ({ ...prev, data: locationData, loading: false }));
   }
 
   useEffect(() => {
