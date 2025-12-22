@@ -23,7 +23,7 @@ export function CurrentLocation({ className }: { className?: string }) {
       );
     }
 
-    return <span className={cn('h-18 content-end', className)}>Location unavailable</span>;
+    return <span className={cn('h-18 content-end', className)}>Location unavailable: {permission}</span>;
   }
 
   return (
