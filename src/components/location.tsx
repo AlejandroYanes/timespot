@@ -33,9 +33,14 @@ export function CurrentLocation({ className }: { className?: string }) {
     }
 
     return (
-      <span className={cn('h-18 content-end md:max-w-1/3 text-sm', className)}>
-        {error}
-      </span>
+      <>
+        <span className={cn('h-18 content-end hidden md:block max-w-1/3 text-sm', className)}>
+          {error}
+        </span>
+        <span className={cn('h-18 content-end block md:hidden text-sm', className)}>
+          {error} ({permission})
+        </span>
+      </>
     );
   }
 
