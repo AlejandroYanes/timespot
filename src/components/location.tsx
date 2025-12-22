@@ -33,7 +33,7 @@ export function CurrentLocation({ className }: { className?: string }) {
     }
 
     return (
-      <span className={cn('h-18 content-end max-w-1/3 text-sm', className)}>
+      <span className={cn('h-18 content-end md:max-w-1/3 text-sm', className)}>
         {error}
       </span>
     );
