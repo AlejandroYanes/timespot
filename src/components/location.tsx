@@ -13,7 +13,7 @@ export function CurrentLocation({ className }: { className?: string }) {
   if (!data) {
     if (permission === 'prompt') {
       return (
-        <div className="flex flex-col gap-1 p-3 border border-stone-600 rounded-md">
+        <div className="flex flex-col gap-1 p-3 border border-stone-600 rounded-md md:max-w-1/3">
           <span className="font-semibold">Location</span>
           <div className="flex gap-4">
             <span className="text-sm text-stone-600">This website needs to access location data to provide the best experience</span>
