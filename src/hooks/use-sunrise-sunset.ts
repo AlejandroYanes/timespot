@@ -97,6 +97,6 @@ export function useSunriseSunset(params: UseSunriseSunsetParams, enabled = true)
 
 export function useLocalSunriseSunset() {
   const { data: locationData } = useCurrentLocation();
-  const coordinates = locationData ? { lat: locationData.latitude ?? 0, lng: locationData.longitude ?? 0 } : { lat: -1, lng: -1 };
+  const coordinates = locationData ? { lat: locationData.latitude, lng: locationData.longitude } : { lat: -1, lng: -1 };
   return useSunriseSunset(coordinates, locationData !== null);
 }

@@ -3,55 +3,47 @@ import { getCurrentLocation, LocationData, isGeolocationSupported, requestLocati
 import { tryCatch } from '@/utils/promises';
 import { atom, useAtom } from 'jotai';
 
-/**
- * TODO:
- * Add a manual request for location when the browser is Safari.
- * Explanation: Safari often requires location requests to be triggered by user interaction. Let me check if your location request is triggered by user action
- *
- * Use this code to check the browser:
- * const isIOSSafari = /iPad|iPhone|iPod/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|FxiOS|OPiOS/.test(navigator.userAgent);
- * const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
- *
- * Add the permission to the locationAtom to track when to request it.
- */
-
 interface LocationState {
   data: LocationData | null;
   loading: boolean;
+  permission: PermissionState | 'unknown';
 }
 
-const locationAtom = atom<LocationState>({ data: null, loading: true });
+const locationAtom = atom<LocationState>({ data: null, loading: true, permission: 'unknown' });
 
 export function useCurrentLocation() {
-  const [state, setState] = useAtom(locationAtom);
+  const [state, setState] = useAtom(locationAtom)
 
-  const fetch = async () => {
+  const initialise = async () => {
     const isSupported = isGeolocationSupported();
+    console.log('isSupported', isSupported);
     if (!isSupported) {
-      setState(prev => ({ ...prev, loading: false }));
+      setState(prev => ({ ...prev, loading: false, permission: 'denied' }));
       return;
     }
 
     // Check permission first
     const permission = await requestLocationPermission();
-    if (permission === 'denied') {
-      setState(prev => ({ ...prev, loading: false }));
+    if (permission !== 'granted') {
+      setState({ ...state, loading: false, permission });
       return;
     }
+
+    setState({ ...state, permission });
 
     const { data: locationData, error: locationError } = await tryCatch(getCurrentLocation());
     if (locationError) {
-      setState({ data: null, loading: false });
+      setState({ ...state, data: null, loading: false });
       return;
     }
 
-    setState({ data: locationData, loading: false });
-  };
+    setState({ ...state, data: locationData, loading: false });
+  }
 
   useEffect(() => {
-    fetch();
+    initialise();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return state;
+  return { ...state, refetch: initialise };
 }

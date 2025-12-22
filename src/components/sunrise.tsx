@@ -8,7 +8,7 @@ export default function CurrentSunrise({ className }: { className?: string }) {
   const { hourStyle } = useHourStyle();
 
   if (loading) return <span className={cn('h-18 content-end', className)}>Loading location...</span>;
-  if (!data) return <span className={cn('h-18 content-end', className)}>Location unavailable</span>;
+  if (!data) return null;
 
   const sunrise = new Date(data.sunrise);
   const sunset = new Date(data.sunset);

@@ -3,12 +3,28 @@
 import React from 'react';
 import { useCurrentLocation } from '../hooks/use-location';
 import { cn } from '@/utils/ui';
+import { Button } from '@/ui/button';
 
 export function CurrentLocation({ className }: { className?: string }) {
-  const { data, loading } = useCurrentLocation();
+  const { data, loading, permission, refetch } = useCurrentLocation();
 
   if (loading) return <span className={cn('h-18 content-end', className)}>Loading location...</span>;
-  if (!data) return <span className={cn('h-18 content-end', className)}>Location unavailable</span>;
+
+  if (!data) {
+    if (permission === 'prompt') {
+      return (
+        <div className="flex flex-col gap-1 p-3 border border-stone-600 rounded-md">
+          <span className="font-semibold">Location</span>
+          <div className="flex gap-4">
+            <span className="text-sm text-stone-600">This website needs to access location data to provide the best experience</span>
+            <Button variant="black" onClick={refetch}>Grant</Button>
+          </div>
+        </div>
+      );
+    }
+
+    return <span className={cn('h-18 content-end', className)}>Location unavailable</span>;
+  }
 
   return (
     <div className={cn('flex flex-col', className)}>

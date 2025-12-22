@@ -175,6 +175,6 @@ export async function requestLocationPermission(): Promise<PermissionState> {
     return permission.state;
   }
 
-  // Fallback: assume granted if permissions API is not available
-  return 'granted';
+  // Fallback: assume denied if permissions API is not available
+  return 'denied';
 }
