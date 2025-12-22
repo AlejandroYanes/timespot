@@ -17,7 +17,6 @@ export function useCurrentLocation() {
 
   const initialise = async () => {
     const isSupported = isGeolocationSupported();
-    console.log('isSupported', isSupported);
     if (!isSupported) {
       setState(prev => ({ ...prev, loading: false, permission: 'denied' }));
       return;
