@@ -4,9 +4,10 @@ import React from 'react';
 import { useCurrentLocation } from '../hooks/use-location';
 import { cn } from '@/utils/ui';
 import { Button } from '@/ui/button';
+import { CircleQuestionMarkIcon } from 'lucide-react';
 
 export function CurrentLocation({ className }: { className?: string }) {
-  const { data, loading, permission, refetch } = useCurrentLocation();
+  const { data, loading, error, permission, refetch } = useCurrentLocation();
 
   if (loading) return <span className={cn('h-18 content-end', className)}>Loading location...</span>;
 
@@ -23,7 +24,12 @@ export function CurrentLocation({ className }: { className?: string }) {
       );
     }
 
-    return <span className={cn('h-18 content-end', className)}>Location unavailable: {permission}</span>;
+    return (
+      <span className={cn('h-18 content-end', className)} title={error ?? 'Current location'}>
+        Location unavailable
+        <CircleQuestionMarkIcon className="size-4 ml-2 text-stone-600" />
+      </span>
+    );
   }
 
   return (

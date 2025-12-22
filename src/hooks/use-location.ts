@@ -6,10 +6,11 @@ import { atom, useAtom } from 'jotai';
 interface LocationState {
   data: LocationData | null;
   loading: boolean;
+  error: string | null;
   permission: PermissionState | 'unknown';
 }
 
-const locationAtom = atom<LocationState>({ data: null, loading: true, permission: 'unknown' });
+const locationAtom = atom<LocationState>({ data: null, loading: true, error: null, permission: 'unknown' });
 
 export function useCurrentLocation() {
   const [state, setState] = useAtom(locationAtom)
@@ -33,7 +34,7 @@ export function useCurrentLocation() {
 
     const { data: locationData, error: locationError } = await tryCatch(getCurrentLocation());
     if (locationError) {
-      setState({ ...state, data: null, loading: false });
+      setState({ ...state, data: null, loading: false, error: locationError.message });
       return;
     }
 
